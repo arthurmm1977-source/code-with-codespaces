@@ -1,5 +1,5 @@
 // Guarda o app no aparelho. Ao publicar mudanças, aumente a versão.
-const VERSAO = 'pollymanzo-1';
+const VERSAO = 'pollymanzo-2';
 const ARQUIVOS = ['./', 'estilo.css', 'fontes.js', 'calculo.js', 'dados.js', 'arte.js', 'app.js', 'manifest.webmanifest',
   'img/simbolo.png', 'img/nome.png', 'img/icone-192.png', 'img/icone-512.png'];
 

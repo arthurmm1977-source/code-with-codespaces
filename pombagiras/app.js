@@ -9,10 +9,13 @@
   const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
   const guarda = {
-    ler(k) { try { return JSON.parse(localStorage.getItem('pollymanzo.' + k)); } catch { return null; } },
-    por(k, v) { try { localStorage.setItem('pollymanzo.' + k, JSON.stringify(v)); } catch { /* sem armazenamento: segue na memória */ } },
-    tirar(k) { try { localStorage.removeItem('pollymanzo.' + k); } catch { /* idem */ } },
+    ler(k) { try { return JSON.parse(localStorage.getItem('pollymanzo.2.' + k)); } catch { return null; } },
+    por(k, v) { try { localStorage.setItem('pollymanzo.2.' + k, JSON.stringify(v)); } catch { /* sem armazenamento: segue na memória */ } },
+    tirar(k) { try { localStorage.removeItem('pollymanzo.2.' + k); } catch { /* idem */ } },
   };
+
+  // Esquece o que a primeira versão guardou: todo mundo recomeça do zero.
+  try { for (const k of ['pessoa', 'rascunho', 'pedido']) localStorage.removeItem('pollymanzo.' + k); } catch { /* sem armazenamento */ }
 
   const hoje = () => { const d = new Date(); return { dia: d.getDate(), mes: d.getMonth() + 1, ano: d.getFullYear() }; };
   const porExtenso = d => new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(Date.UTC(d.ano, d.mes - 1, d.dia));
@@ -249,10 +252,17 @@
 
   /* ---------- Navegação ---------- */
 
+  function zerar() {
+    abrirMapa(null); rascunho = {}; pedido = { id: 'caminhos', texto: '' };
+    for (const k of ['pessoa', 'rascunho', 'pedido']) guarda.tirar(k);
+    ir('mapa');
+  }
+  $('#zerar').addEventListener('click', zerar);
+
   function mostrar(focar) {
     if (parar) parar();
     const rota = location.hash.slice(1);
-    menu.hidden = !mapa;
+    menu.hidden = $('#zerar').hidden = !mapa;
     if (!mapa) tela.innerHTML = telaEntrada();
     else {
       const telas = { frente: () => telaPombagira(mapa.frente), lua: telaLua, mensagem: telaMensagem, amuleto: telaAmuleto };
@@ -299,7 +309,7 @@
   tela.addEventListener('click', ev => {
     const b = ev.target.closest('[data-acao]'); if (!b) return;
     const a = b.dataset.acao;
-    if (a === 'novo') { abrirMapa(null); guarda.tirar('pessoa'); mostrar(true); }
+    if (a === 'novo') zerar();
     if (a === 'ouvir') ouvir(b);
     if (a === 'outra') { passoMensagem++; mostrar(false); $('[data-acao=outra]').focus({ preventScroll: true }); scrollTo(0, 0); }
     if (a === 'copiar') copiar(`“${mensagemAtual()}”\n${por(mapa.frente).nome}`);
