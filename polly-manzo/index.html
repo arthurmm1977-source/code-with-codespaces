@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cabala do nome</title>
+<meta name="claude:search" content="Calculadora de numerologia cabalística em português, da marca Polly Manzo. A pessoa digita o nome completo de batismo e a data de nascimento, vê destino, expressão e o triângulo da vida, e recebe assinaturas corrigidas em harmonia com o destino. Visual preto e dourado com letras hebraicas. Também chamada de mapa numerológico ou correção de assinatura.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cálculo cabalístico do nome de batismo e da data de nascimento, com correção da assinatura.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Frank+Ruhl+Libre:wght@400&family=Jost:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--chao:#0d0a05;--ouro:#dfa63f;--luz:#f6dc95;--fundo:#8d5f1c;--linha:#3d2d12;--ink:#f3ead6;--suave:#b9a988;--brasa:#ff7a4d;
+--metal:linear-gradient(180deg,#f6dc95,#d89a35 60%,#b87a22);--serif:"Bodoni Moda","Bodoni 72",Didot,"Playfair Display",Georgia,serif;--heb:"Frank Ruhl Libre","David","Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;background:#000}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Jost,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,fieldset{margin:0;padding:0;border:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;color:var(--luz);text-wrap:balance}
+h1{font-size:clamp(36px,5vw,56px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:22px}
+p{max-width:64ch}.suave{color:var(--suave)}
+section,footer{position:relative;padding:clamp(40px,6vw,84px) max(5vw,18px)}
+section>*,footer>*{position:relative;max-width:1180px;margin-inline:auto}
+.chao{background:var(--chao)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--luz);outline-offset:3px}
+
+#soma,h3,.pesos b,#lista .num,.mapa .g,.barras b,.tri span,.seqs b{font-variation-settings:"opsz" 8}
+
+/* sussurros */
+.sussurro{position:absolute!important;inset:0;max-width:none!important;overflow:hidden;pointer-events:none;user-select:none;margin:0}
+.sussurro span{position:absolute;font-family:var(--heb);color:var(--ouro);opacity:.1;white-space:nowrap;animation:respira 14s ease-in-out infinite}
+@keyframes respira{0%,100%{opacity:.05}50%{opacity:var(--pico,.17)}}
+
+/* abertura */
+#inicio{padding-block:clamp(20px,3vw,44px);min-height:min(100vh,860px);display:grid;align-items:center}
+#inicio>.palco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:center;width:100%}
+.marca{text-align:center}
+.marca svg{display:block;width:min(100%,500px);margin:auto;overflow:visible}
+.marca img{width:min(58%,259px);height:auto;margin-top:14px}
+.anel{transform-origin:0 0;animation:gira 240s linear infinite}.anel.b{animation-direction:reverse;animation-duration:320s}
+@keyframes gira{to{transform:rotate(360deg)}}
+.anel text{font-family:var(--heb);font-size:27px;fill:#6f4f1d;text-anchor:middle;dominant-baseline:central;transition:fill .5s}
+.anel text.on{fill:var(--luz)}
+.anel .micro{font-size:14px;fill:#7a5a24;text-anchor:start;dominant-baseline:auto}
+#soma{font:500 50px var(--serif);fill:#1c1002;text-anchor:middle;dominant-baseline:central}
+.cres{transition:transform 1.1s cubic-bezier(.2,.8,.2,1);transform-origin:0 0}
+form{display:grid;gap:18px;margin-top:22px}
+label{display:block;font-weight:500;color:var(--luz);margin-bottom:4px}
+input[type=text]{width:100%;min-height:54px;padding:8px 2px;background:transparent;border:0;border-bottom:1px solid var(--fundo);border-radius:0;font:400 23px var(--serif);color:var(--ink);caret-color:var(--luz)}
+input[type=text]:focus{outline:0;border-color:var(--luz);box-shadow:0 1px 0 var(--luz)}
+input::placeholder{color:#806f4e}
+.pesos{display:flex;flex-wrap:wrap;gap:4px 22px;min-height:46px;margin-top:8px}
+.pesos i{display:inline-grid;font-style:normal;justify-items:center;line-height:1.15;color:var(--suave);font-size:14px}
+.pesos b{font:500 19px/1.15 var(--serif);color:var(--ouro)}
+.pesos span{display:flex;flex-wrap:wrap;gap:4px 11px}
+.erro{color:var(--brasa);font-size:15px;min-height:0}
+.erro:empty{display:none}
+.bt{min-height:54px;padding:10px 28px;border:0;border-radius:2px;background:var(--metal);color:#1c1002;font-weight:500;font-size:18px;cursor:pointer}
+.bt:hover{filter:brightness(1.1)}
+.lk{min-height:44px;padding:8px 14px;background:transparent;border:1px solid var(--fundo);border-radius:2px;color:var(--luz);cursor:pointer;font-size:16px}
+.lk:hover{border-color:var(--luz)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* veredito */
+.ver{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,220px) minmax(0,1fr);gap:clamp(8px,3vw,40px);align-items:center;text-align:center}
+.ver .n{font:400 clamp(84px,17vw,200px)/.95 var(--serif);background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ver .s{font:400 24px var(--heb);color:var(--ouro)}
+.ver svg{width:100%;overflow:visible}
+.frase{text-align:center;margin-top:26px!important}.frase p{margin:12px auto 0}
+
+/* sugestões */
+.ops{display:flex;flex-wrap:wrap;gap:10px;margin-block:22px}
+.ops label{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 14px;margin:0;border:1px solid var(--linha);border-radius:2px;color:var(--ink);font-weight:400;font-size:16px;cursor:pointer}
+.ops label:has(:checked){border-color:var(--ouro);color:var(--luz)}
+.ops label:has(:focus-visible){outline:2px solid var(--luz);outline-offset:2px}
+.ops input{accent-color:var(--ouro);width:18px;height:18px;margin:0}
+#lista{list-style:none;display:grid;border-top:1px solid var(--linha)}
+#lista li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:16px 10px;border-bottom:1px solid var(--linha);position:relative}
+#lista li.sel{background:linear-gradient(90deg,#2b1e09,transparent)}
+#lista .num{font:400 48px/1 var(--serif);color:var(--ouro);text-align:center}
+#lista .esc{all:unset;cursor:pointer;display:block;font:400 clamp(23px,3vw,32px)/1.2 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+#lista .esc::after{content:"";position:absolute;inset:0}
+#lista .esc:focus-visible::after{outline:2px solid var(--luz);outline-offset:-2px}
+#lista mark{background:none;color:var(--luz);border-bottom:2px solid var(--ouro)}
+#lista small{display:block;line-height:1.4;margin-top:5px;font-size:15px;color:var(--suave)}
+#lista .lk{position:relative;z-index:1}
+.lab{margin-top:38px!important;display:grid;gap:8px}
+
+/* triângulos */
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:28px!important}
+.tri{overflow-x:auto;padding-block:16px;margin-top:12px}
+.tri div{display:flex;justify-content:center;width:max-content;min-width:100%}
+.tri span{flex:none;width:var(--c);text-align:center;font:400 calc(var(--c)*.78)/1.22 var(--serif);color:var(--ouro);opacity:.72}
+.tri div:first-child span{opacity:1;color:var(--luz)}
+.tri .q{opacity:1!important;color:#1c0700!important;background:var(--brasa)}
+.seqs{list-style:none;display:grid;gap:8px}.seqs b{color:var(--brasa);font:500 20px var(--serif);margin-right:8px}
+
+/* mapa */
+.mapa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);margin-top:26px!important}
+.mapa>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--linha)}
+.mapa>div:last-child{grid-column:1/-1}
+.mapa .g{font:500 62px/1 var(--serif);color:var(--ouro);text-align:center}
+.mapa .g small{display:block;font:400 17px/1.5 var(--heb);color:var(--suave)}
+.mapa p{font-size:16px}
+.barras{display:grid;gap:9px;margin-top:20px}
+.barras div{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(120px,38%);gap:14px;align-items:center;font-size:16px}
+.barras b{font:400 26px/1 var(--serif);color:var(--luz);text-align:center}
+.barras i{display:block;height:12px;background:var(--metal);min-width:2px}
+.barras .zero b,.barras .zero span{color:var(--suave)}
+.carm{display:grid;gap:20px;align-content:start}
+details{border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:6px 0}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--luz);font:400 22px var(--serif)}
+summary::after{content:"+";margin-left:auto;font-size:28px}details[open] summary::after{content:"–"}
+details ul{padding:6px 0 18px 20px;display:grid;gap:8px;max-width:76ch}
+footer{color:var(--suave);font-size:15px;text-align:center}footer p{margin:10px auto}
+footer img{width:180px;height:auto}
+@media(max-width:860px){
+ #inicio{min-height:0}#inicio>.palco,.dois,.mapa{grid-template-columns:minmax(0,1fr)}
+ .marca svg{width:min(82%,350px)}.marca img{margin-top:4px}
+}
+@media(max-width:560px){
+ .sussurro span{--pico:.11;zoom:.7}
+ #lista li{grid-template-columns:44px minmax(0,1fr);padding-inline:4px}#lista .lk{grid-column:2;justify-self:start}
+ .ver{grid-template-columns:1fr 92px 1fr}.barras div{grid-template-columns:22px minmax(0,1fr) 46%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sussurro span{opacity:.13}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="ga" x1=".7" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#f4dd96"/><stop offset=".5" stop-color="#dfa94a"/><stop offset="1" stop-color="#d9962a"/></linearGradient>
+ <linearGradient id="gb" x1=".8" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#cb8d28"/><stop offset=".55" stop-color="#d59a36"/><stop offset="1" stop-color="#f1d28d"/></linearGradient>
+ <radialGradient id="gs"><stop offset="0" stop-color="#ffd363"/><stop offset=".55" stop-color="#e5a83c"/><stop offset="1" stop-color="#c97f1c"/></radialGradient>
+ <path id="ca" d="M-97 111A159 159 0 0 1 66 -150A202 202 0 0 0 -97 111Z" fill="url(#ga)"/>
+ <path id="cb" d="M97 -111A161 161 0 0 1 -63 152A207 207 0 0 0 97 -111Z" fill="url(#gb)"/>
+</defs></svg>
+
+<main>
+<section id="inicio">
+ <div class="sussurro" aria-hidden="true"></div>
+ <div class="palco">
+  <div class="marca">
+   <svg viewBox="-262 -262 524 524" role="img" aria-label="Símbolo Polly Manzo cercado pelas 22 letras hebraicas">
+    <g class="anel" id="anel"></g>
+    <g class="anel b"><path id="circ" d="M0 -192A192 192 0 1 1 -.1 -192" fill="none"/><text class="micro"><textPath href="#circ" textLength="1196">conte as letras · conte os dias · o que está escrito também está somado · seu nome é uma conta · quem assina, soma · refaça a conta · </textPath></text></g>
+    <use href="#ca"/><use href="#cb"/><circle r="64" fill="url(#gs)"/><text id="soma" y="3"></text>
+   </svg>
+   <img src="wordmark.png" alt="Polly Manzo" width="518" height="64">
+  </div>
+  <div>
+   <h1>Quanto soma o seu nome?</h1>
+   <p style="margin-top:14px">Cada letra tem um peso e cada data tem um destino. Escreva os dois e veja se a sua assinatura caminha a favor ou contra você.</p>
+   <form id="f" novalidate autocomplete="off">
+    <div>
+     <label for="nome">Nome completo de batismo</label>
+     <input type="text" id="nome" maxlength="90" placeholder="Como está na certidão" autocapitalize="words" spellcheck="false" aria-describedby="e1">
+     <div class="pesos" id="pesos" aria-hidden="true"></div>
+     <p class="erro" id="e1" role="alert"></p>
+    </div>
+    <div>
+     <label for="nasc">Data de nascimento</label>
+     <input type="text" id="nasc" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" aria-describedby="e2">
+     <p class="erro" id="e2" role="alert"></p>
+    </div>
+    <div class="acoes"><button class="bt" type="submit">Revelar meus números</button><button class="lk" type="button" id="ex">Ver um exemplo</button></div>
+    <p class="suave" style="font-size:15px">A conta é feita no seu aparelho. Nome e data não são enviados a ninguém.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<div id="res" hidden>
+<section class="chao" id="veredito" tabindex="-1">
+ <div class="sussurro" aria-hidden="true"></div>
+ <div class="ver">
+  <div><div class="n" id="vd"></div><div>Destino</div><div class="s" id="vds" lang="he"></div></div>
+  <svg viewBox="-175 -175 350 350" aria-hidden="true"><g class="cres" id="c1"><use href="#ca"/></g><g class="cres" id="c2"><use href="#cb"/></g><circle id="c3" r="64" fill="url(#gs)"/></svg>
+  <div><div class="n" id="ve"></div><div>Expressão</div><div class="s" id="ves" lang="he"></div></div>
+ </div>
+ <div class="frase"><h2 id="vt"></h2><p id="vp"></p></div>
+</section>
+
+<section id="assinaturas">
+ <div class="sussurro" aria-hidden="true"></div>
+ <div>
+  <h2>Sua assinatura corrigida</h2>
+  <p id="intro" style="margin-top:12px"></p>
+  <fieldset class="ops" id="ops"><legend class="suave" style="margin-bottom:8px">O que posso mudar no nome</legend>
+   <label><input type="checkbox" id="oletras" checked>Grafia das letras</label>
+   <label><input type="checkbox" id="oabrev" checked>Abreviar nomes do meio</label>
+   <label><input type="checkbox" id="oomit" checked>Omitir nomes do meio</label>
+  </fieldset>
+  <fieldset class="ops" id="alvos"></fieldset>
+  <ul id="lista"></ul>
+  <p id="vazio" hidden></p>
+  <div class="lab">
+   <label for="lab">Teste a sua própria versão</label>
+   <input type="text" id="lab" maxlength="90" spellcheck="false" placeholder="Escreva como você quer assinar">
+   <p id="labr" class="suave" aria-live="polite"></p>
+  </div>
+ </div>
+</section>
+
+<section class="chao" id="triangulos">
+ <div>
+  <h2>O triângulo antes e depois</h2>
+  <p style="margin-top:12px">Cada número é a soma dos dois acima dele. Três ou mais iguais lado a lado formam uma sequência de bloqueio, e a assinatura boa é a que desfaz essas sequências.</p>
+  <div class="dois">
+   <div><h3 id="ta"></h3><div class="tri" id="t1" tabindex="0" role="group" aria-label="Triângulo do nome de batismo"></div><ul class="seqs" id="s1"></ul></div>
+   <div><h3 id="tb"></h3><div class="tri" id="t2" tabindex="0" role="group" aria-label="Triângulo da nova assinatura"></div><ul class="seqs" id="s2"></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="mapa">
+ <div class="sussurro" aria-hidden="true"></div>
+ <div>
+  <h2>O mapa do nome de batismo</h2>
+  <div class="mapa" id="nums"></div>
+  <div class="dois">
+   <div><h3>Quantas vezes cada número aparece</h3><div class="barras" id="bar"></div></div>
+   <div class="carm" id="carm"></div>
+  </div>
+  <div class="acoes" style="margin-top:34px"><button class="bt" id="copia" type="button">Copiar a leitura</button><button class="lk" id="nova" type="button">Fazer outra conta</button><span class="suave" id="cok" role="status"></span></div>
+ </div>
+</section>
+</div>
+
+<section class="chao">
+ <div>
+ <details><summary>Como a conta é feita</summary><ul id="tab">
+  <li>Letras: <span id="tl"></span>. O 9 não recebe letra. Ç vale 6.</li>
+  <li>Acentos: agudo soma 2, til soma 3, circunflexo soma 7, crase e trema dobram o valor. Há escolas que não contam os acentos.</li>
+  <li>Destino é a soma de todos os algarismos da data. Expressão é a soma de todas as letras. Os dois são reduzidos a um algarismo, menos 11 e 22, que são números-mestres.</li>
+  <li>Motivação soma as vogais (Y conta como vogal), impressão soma as consoantes, missão soma destino e expressão.</li>
+  <li>Harmonia: destino e expressão combinam por completo quando são da mesma tríade: 1, 5 e 7; 2, 4 e 8; 3, 6 e 9. Alguns pares de tríades diferentes também são favoráveis. As escolas usam tabelas diferentes, e esta é a adotada aqui.</li>
+  <li>A correção vale para a assinatura e o nome social do dia a dia. O nome de batismo continua sendo a base do mapa, e o registro civil não muda.</li>
+ </ul></details>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="sussurro" aria-hidden="true"></div>
+ <img src="wordmark.png" alt="Polly Manzo" width="518" height="64" loading="lazy">
+ <p>A numerologia é uma tradição simbólica, sem comprovação científica. Use como reflexão, não como base única para decisões de saúde, dinheiro ou justiça.</p>
+</footer>
+
+<script src="cabala.js"></script>
+<script src="textos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
